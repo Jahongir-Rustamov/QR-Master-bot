@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  qr-bot:
+    build: .
+    container_name: qr-master-bot
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - ADMIN_IDS=${ADMIN_IDS}
+      - NODE_ENV=production
+      - PORT=3000
+      - MAX_REQUESTS_PER_MINUTE=10
+      - MAX_FILE_SIZE=10
+      - DEFAULT_QR_SIZE=512
+    volumes:
+      - ./temp:/app/temp
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
